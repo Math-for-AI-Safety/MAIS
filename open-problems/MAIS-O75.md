@@ -1,10 +1,10 @@
 # Entropic selection between two flat strata on the torus
 
-*Open problem MAIS-O75 · posed in [MAIS-A7](../agendas/A7/) as [Problem 3.6](../agendas/A7/MAIS-A7.tex#L295) · Status: open.*
+*Open problem MAIS-O75 · posed in [MAIS-A7](../agendas/A7/) as [Problem 3.6](../agendas/A7/MAIS-A7.tex#L295) · Status: **[candidate resolution](O75/MAIS-O75-resolution.md)** by Xiao Huang (December 2026; [issue #73](https://github.com/Math-for-AI-Safety/MAIS/issues/73)).*
 
 *Tags: generalization · singular learning theory · training dynamics · simplicity bias · probability. Difficulty: ★★.*
 
-*Authored by: Claude Fable 5 directed by Lionel Levine · Audited by: GPT 5.6 Sol.*
+*Authored by: Claude Fable 5 directed by Lionel Levine · Audited by: GPT 5.6 Sol · Candidate resolution by: Xiao Huang.*
 
 Metastability concerns wells separated by loss barriers, crossed on timescales exponential in the inverse temperature by the Eyring–Kramers law of Bovier, Eckhoff, Gayrard, and Klein [BEGK04]. But a singular optimal set can contain strata of *the same* loss, joined inside the zero set with no barrier between them — and noisy dynamics should still migrate from the less flat stratum to the flatter one, driven purely by transversal volume, on timescales polynomial rather than exponential in the inverse temperature. This entropic drift toward flatness is a candidate mechanism for the simplicity bias of noisy training: among equally accurate solutions, which one the dynamics selects. Here is the smallest test case, one trigonometric polynomial on $\mathbb{T}^2$.
 
@@ -21,6 +21,14 @@ Then $W_0 = L^{-1}(0)$ is the union of the two vertical circles $\lbrace  x \in 
 - **(c)** Replace the isotropic noise by the degenerate noise $dX = -\nabla L\  dt + \sqrt{2 \varepsilon L(X)}\  dB$, a caricature of minibatch noise vanishing at zero loss, and for this part take $X_0 = (\pi/4, \pi/2) \notin W_0$. For noise of this type ($\sigma \asymp \sqrt{L}$, dying on the zero-loss set), Wojtowytsch [[W23]](https://arxiv.org/abs/2106.02588) proves convergence to the minimizing set and a flatness preference provably different from the isotropic Langevin case; what remains open here is quantitative. Show that $X$ converges a.s. to a point of $W_0$ and determine the hitting distribution's asymptotics as $\varepsilon \to 0$. Then obtain the corresponding asymptotic uniformly for $X_0$ in compact subsets of $\mathbb{T}^2 \setminus W_0$: with noise that dies on the optimal set, how is the selection split between $\lambda$ and the basin of first arrival?
 
 The off-zero start in part (c) is forced: at a point of $W_0$ both the drift and the (globally Lipschitz) diffusion coefficient vanish, so pathwise uniqueness leaves the process at its starting point. Parts (a) and (b) reduce to one-dimensional effective potentials with standard tools, and the agenda names this the smallest of its problems: the payoff is the first proved instance of purely entropic selection between strata of a singular optimal set. The general shape it calibrates — two maximal strata meeting along a seam, concentration on the smaller-$\lambda$ one after time $\varepsilon^{-b}$ — is in [MAIS-A7](../agendas/A7/), Section 3.3.
+
+## Candidate resolution
+
+**Status: candidate resolution submitted ([issue #73](https://github.com/Math-for-AI-Safety/MAIS/issues/73)), awaiting maintainer verification.** Xiao Huang (Department of Chemistry, Duke University; ORCID: `0000-0002-8680-7029`) proves all three parts affirmatively ([resolution page](O75/MAIS-O75-resolution.md); companion repository [xiaohuang-6/mais-o75-two-stratum-entropic-selection](https://github.com/xiaohuang-6/mais-o75-two-stratum-entropic-selection/tree/ee843ca102927aa021723abafd95d36dc97489b6)):
+
+- **(a) $b = 1$:** An explicit two-dimensional Poisson corrector canceling the $O(\varepsilon^{-1})$ gradient drift identically, paired with a transverse exponential Lyapunov barrier and Doeblin second-moment bound, gives $\mathbb{E}_{(0,\pi/2)}[\tau_H] = \frac{\cos^2 \rho}{2\varepsilon}\bigl(1 + O(\varepsilon\log^2(1/\varepsilon))\bigr)$.
+- **(b) $a = 5/4$:** Laplace asymptotics give $Z_\varepsilon = \frac{\sqrt{2}\ \Gamma(1/4)^3}{\sqrt{\pi}}\varepsilon^{1/4}(1 + O(\varepsilon^{1/2}))$, while an odd trial function on the vertical bridge and matching Muckenhoupt–Hardy basin + vertical-core estimates show $c_-\varepsilon^{5/4} \le \lambda_1(-\mathcal{L}_\varepsilon) \le \bigl(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\bigr)\varepsilon^{5/4}$, so $t_{\mathrm{rel}}(\varepsilon) = \Theta(\varepsilon^{-5/4})$ with no logarithmic factor.
+- **(c) Degenerate-noise hitting law:** On $(0,\pi)^2$, $\log L(X_t)$ has bounded coefficients so $\tau_{W_0} = +\infty$ a.s., and the clock change $s(t) = \int_0^t L(X_u)\,du$ decouples $(\tilde{X}_s, \tilde{Y}_s)$ into independent 1D Feller-exit diffusions converging a.s. to $W_0$. From $(\pi/4,\pi/2)$, the process hits $\lbrace x = 0\rbrace$ with $(X_\infty^{(2)} - \pi/2)/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, 3/4)$; uniformly on compacts off $W_0$, the separatrix $\cos^2 x_0 = \vert\cos y_0\vert$ divides convergence to the vertical ($\lambda = 1/2$) vs horizontal ($\lambda = 1/4$) stratum, splitting $1/2$–$1/2$ within $O(\varepsilon^{1/4})$ of the crossing along the separatrix itself.
 
 ## References
 

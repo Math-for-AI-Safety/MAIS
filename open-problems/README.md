@@ -84,7 +84,7 @@ Stars indicate estimated difficulty. Problems whose deliverable is a computation
 | <a id="mais-o72"></a>MAIS-O72 | [Finiteness and frontier condition for learning-coefficient strata](MAIS-O72.md) | generalization | algebraic geometry | ★★★ |
 | <a id="mais-o73"></a>MAIS-O73 | [Eyring–Kramers law for singular wells](MAIS-O73.md) | generalization | probability, algebraic geometry | ★★★ |
 | <a id="mais-o74"></a>MAIS-O74 | [Eyring–Kramers prefactor for a singular well and Morse gate](MAIS-O74.md) | generalization | probability, algebraic geometry | ★★ |
-| <a id="mais-o75"></a>MAIS-O75 | [Entropic selection between two flat strata on the torus](MAIS-O75.md) | generalization | probability | ★★ |
+| <a id="mais-o75"></a>MAIS-O75 | [Entropic selection between two flat strata on the torus](MAIS-O75.md) — **[candidate resolution](O75/MAIS-O75-resolution.md)** (Dec 2026) | generalization | probability | ★★ |
 | <a id="mais-o76"></a>MAIS-O76 | [SGD limit diffusions on a singular set of minimizers](MAIS-O76.md) | generalization | probability, algebraic geometry | ★★★ |
 | <a id="mais-o77"></a>MAIS-O77 | [Learning coefficients on the matrix factorization fiber and saddles](MAIS-O77.md) | generalization | algebraic geometry | ★★ |
 | <a id="mais-o78"></a>MAIS-O78 | [A time-sample correspondence for the deep linear network](MAIS-O78.md) | generalization | statistics, probability | ★★★ |
