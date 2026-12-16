@@ -5,11 +5,6 @@ on:
     types: [opened, edited, reopened, closed]
   issue_comment:
     types: [created, edited]
-  # Metadata only: run the base branch workflow even for external contributors.
-  # Never check out a PR or run code supplied in a submission here.
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, edited, synchronize, ready_for_review, closed]
 
 permissions: {}
 
@@ -72,7 +67,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.dispatch.outputs.token }}
           TARGET: ${{ vars.MAIS_RELAY_TARGET }}
-          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          NUMBER: ${{ github.event.issue.number }}
           MODE: ${{ steps.route.outputs.mode }}
           COMMENT: ${{ steps.route.outputs.comment }}
         run: |
