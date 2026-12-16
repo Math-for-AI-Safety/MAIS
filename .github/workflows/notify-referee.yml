@@ -1,0 +1,45 @@
+name: Notify maintainers of submissions
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+  issue_comment:
+    types: [created, edited]
+  # Metadata only: run the base branch workflow even for external contributors.
+  # Never check out a PR or run code supplied in a submission here.
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, edited, synchronize, ready_for_review, closed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'Math-for-AI-Safety/MAIS' &&
+      vars.MAIS_RELAY_ENABLED == 'true' &&
+      github.event.sender.type == 'User' &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.issue.state == 'open' &&
+        github.event.comment.user.id == github.event.issue.user.id))
+    runs-on: ubuntu-latest
+    environment: mais-relay
+    timeout-minutes: 3
+    steps:
+      - name: Create a short-lived, single-repository dispatch token
+        id: dispatch
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.MAIS_RELAY_CLIENT_ID }}
+          private-key: ${{ secrets.MAIS_RELAY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ vars.MAIS_RELAY_TARGET }}
+          permission-contents: write
+      - name: Send the public issue or PR number only
+        env:
+          GH_TOKEN: ${{ steps.dispatch.outputs.token }}
+          TARGET: ${{ vars.MAIS_RELAY_TARGET }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY_OWNER/$TARGET/dispatches" \
+            -f event_type=mais-intake -F "client_payload[number]=$NUMBER"
