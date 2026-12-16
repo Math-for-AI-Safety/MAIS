@@ -1,6 +1,6 @@
 # References
 
-Detailed summaries of AI safety papers cited across the [open problems](../open-problems/) and [agendas](../agendas/), in a format suitable for providing to an LLM. It can be useful to stuff an AI agent's context with the papers relevant to a problem, but providing full texts is often inefficient; these summaries aim to carry what matters — hypotheses, results, method, and safety relevance — at a fraction of the length.
+Detailed summaries of papers cited in or relevant to the [open problems](../open-problems/) and [agendas](../agendas/), in a format suitable for providing to an LLM. It can be useful to stuff an AI agent's context with the papers relevant to a problem, but providing full texts is often inefficient; these summaries aim to carry what matters — hypotheses, results, method, and safety relevance — at a fraction of the length.
 
  These summaries aim to be faithful compressions, checked against the source; they are not endorsements or reviews. Corrections and additions are welcome! Want to [correct one of these summaries](../contributing/corrections.md), or add a new summary? [Open an issue](https://github.com/Math-for-AI-Safety/MAIS/issues/new/choose).
 
@@ -46,3 +46,4 @@ Detailed summaries of AI safety papers cited across the [open problems](../open-
 | [Del26](Del26.md) | Delande, *Sharp spectral gap for some degenerate Witten Laplacians* (2026) | [MAIS-A7](../agendas/A7/) · [MAIS-O73](../open-problems/MAIS-O73.md) · [MAIS-O74](../open-problems/MAIS-O74.md) |
 | [JT19](JT19.md) | Ji & Telgarsky, *The implicit bias of gradient descent on nonseparable data* (2019) | [MAIS-A8](../agendas/A8/) · [MAIS-O84](../open-problems/MAIS-O84.md) · [MAIS-O89](../open-problems/MAIS-O89.md) |
 | [MVSL21](MVSL21.md) | Mingard, Valle-Pérez, Skalse & Louis, *Is SGD a Bayesian sampler? Well, almost* (2021) | [MAIS-A8](../agendas/A8/) · [MAIS-O86](../open-problems/MAIS-O86.md) · [MAIS-O91](../open-problems/MAIS-O91.md) |
+| [L26](L26.md) | Larsson, *Langevin dynamics along the zero set of real-analytic potentials* (2026) | Not yet cited. Relevant for [MAIS-A7](../agendas/A7/) · [MAIS-O75](../open-problems/MAIS-O75.md) · [MAIS-O76](../open-problems/MAIS-O76.md) |
