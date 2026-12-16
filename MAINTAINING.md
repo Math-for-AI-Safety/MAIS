@@ -72,6 +72,14 @@ After the merge, comment on the thread with a link to the page, set the stage la
 - **New problems** (`new-problem`). Compare against the registry first; a restatement keeps the existing identifier. If it is new, it gets the next free O-number, a page in the house format, a registry row, and jump-list entries, all in one commit, credited to the proposer.
 - **Reference summaries** (`reference`). Check the summary against the paper. A page in `references/` and its registry row land in one commit, with the summarizer credited in the page's byline.
 
+## Star ratings
+
+Difficulty runs from ★ to ★★★★. The initial problems, rated one to three stars, were deliberately on the easy side, to give people a way into the subject. They are especially easy now: as of December 2026, many of the three-star problems are routine for Astra 6.3.
+
+The ratings are a stationary target. Don't lower a problem's stars because AI models have improved. Rate a new problem by comparing it with the problems already in the registry, so that three stars keeps meaning what it meant at launch.
+
+New problems are allowed to be much harder than the initial ones, and those can get four stars.
+
 ## What to do first
 
 When the queue is long, take it in this order:
