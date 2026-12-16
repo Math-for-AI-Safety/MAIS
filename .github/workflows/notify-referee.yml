@@ -1,0 +1,81 @@
+name: Notify maintainers of submissions
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+  issue_comment:
+    types: [created, edited]
+  # Metadata only: run the base branch workflow even for external contributors.
+  # Never check out a PR or run code supplied in a submission here.
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, edited, synchronize, ready_for_review, closed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'Math-for-AI-Safety/MAIS' &&
+      vars.MAIS_RELAY_ENABLED == 'true' &&
+      github.event.sender.type == 'User' &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.action == 'created' && startsWith(github.event.comment.body, '/mais-')) ||
+       (github.event.issue.state == 'open' &&
+        github.event.comment.user.id == github.event.issue.user.id &&
+        (contains(github.event.comment.body, 'https://') ||
+         contains(github.event.comment.body, 'revis') ||
+         contains(github.event.comment.body, 'proof') ||
+         contains(github.event.comment.body, 'update') ||
+         contains(github.event.comment.body, 'correction') ||
+         contains(github.event.comment.body, 'counterexample') ||
+         contains(github.event.comment.body, 'theorem'))))
+    runs-on: ubuntu-latest
+    environment: mais-relay
+    timeout-minutes: 3
+    steps:
+      - name: Route submission or authorize a maintainer command
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mode=auto
+          comment=0
+          if [[ "$GITHUB_EVENT_NAME" == issue_comment ]]; then
+            # Only the original, standalone comment counts. Never evaluate comment text.
+            if jq -e '.comment.body | startswith("/mais-")' "$GITHUB_EVENT_PATH" >/dev/null; then
+              jq -e '.action == "created" and .sender.id == .comment.user.id' "$GITHUB_EVENT_PATH" >/dev/null || exit 0
+              mode=$(jq -r '.comment.body | capture("^/mais-(?<mode>screen|review|audit|recheck|status|help)\\s*$").mode' "$GITHUB_EVENT_PATH")
+              [[ -n "$mode" ]] || exit 0
+              role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq '.role_name')
+              case "$role" in admin|maintain) ;; *) exit 0 ;; esac
+              comment=$(jq -r '.comment.id' "$GITHUB_EVENT_PATH")
+            else
+              jq -e '.comment.user.id == .issue.user.id' "$GITHUB_EVENT_PATH" >/dev/null || exit 0
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "comment=$comment" >> "$GITHUB_OUTPUT"
+      - name: Create a short-lived, single-repository dispatch token
+        if: steps.route.outputs.mode != ''
+        id: dispatch
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.MAIS_RELAY_CLIENT_ID }}
+          private-key: ${{ secrets.MAIS_RELAY_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ vars.MAIS_RELAY_TARGET }}
+          permission-contents: write
+      - name: Send only the number, mode and command ID
+        if: steps.route.outputs.mode != ''
+        env:
+          GH_TOKEN: ${{ steps.dispatch.outputs.token }}
+          TARGET: ${{ vars.MAIS_RELAY_TARGET }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          MODE: ${{ steps.route.outputs.mode }}
+          COMMENT: ${{ steps.route.outputs.comment }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY_OWNER/$TARGET/dispatches" \
+            -f event_type=mais-intake-v2 -F "client_payload[number]=$NUMBER" \
+            -f "client_payload[mode]=$MODE" -F "client_payload[comment]=$COMMENT"
