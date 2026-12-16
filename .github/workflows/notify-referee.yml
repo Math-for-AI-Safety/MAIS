@@ -21,7 +21,14 @@ jobs:
       github.event.sender.type == 'User' &&
       (github.event_name != 'issue_comment' ||
        (github.event.issue.state == 'open' &&
-        github.event.comment.user.id == github.event.issue.user.id))
+        github.event.comment.user.id == github.event.issue.user.id &&
+        (contains(github.event.comment.body, 'https://') ||
+         contains(github.event.comment.body, 'revis') ||
+         contains(github.event.comment.body, 'proof') ||
+         contains(github.event.comment.body, 'update') ||
+         contains(github.event.comment.body, 'correction') ||
+         contains(github.event.comment.body, 'counterexample') ||
+         contains(github.event.comment.body, 'theorem'))))
     runs-on: ubuntu-latest
     environment: mais-relay
     timeout-minutes: 3
