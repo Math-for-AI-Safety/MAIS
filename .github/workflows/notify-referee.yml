@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mode=screen
+          mode=auto
           comment=0
           if [[ "$GITHUB_EVENT_NAME" == issue_comment ]]; then
             # Only the original, standalone comment counts. Never evaluate comment text.
