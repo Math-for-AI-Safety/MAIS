@@ -1,6 +1,6 @@
 # Entropic selection between two flat strata on the torus
 
-*Open problem MAIS-O75 · posed in [MAIS-A7](../agendas/A7/) as [Problem 3.6](../agendas/A7/MAIS-A7.tex#L295) · Status: open.*
+*Open problem MAIS-O75 · posed in [MAIS-A7](../agendas/A7/) as [Problem 3.6](../agendas/A7/MAIS-A7.tex#L295) · Status: open; [progress recorded (December 2026)](O75/MAIS-O75-progress-1.md).*
 
 *Tags: generalization · singular learning theory · training dynamics · simplicity bias · probability. Difficulty: ★★.*
 
@@ -22,10 +22,17 @@ Then $W_0 = L^{-1}(0)$ is the union of the two vertical circles $\lbrace  x \in 
 
 The off-zero start in part (c) is forced: at a point of $W_0$ both the drift and the (globally Lipschitz) diffusion coefficient vanish, so pathwise uniqueness leaves the process at its starting point. Parts (a) and (b) reduce to one-dimensional effective potentials with standard tools, and the agenda names this the smallest of its problems: the payoff is the first proved instance of purely entropic selection between strata of a singular optimal set. The general shape it calibrates — two maximal strata meeting along a seam, concentration on the smaller-$\lambda$ one after time $\varepsilon^{-b}$ — is in [MAIS-A7](../agendas/A7/), Section 3.3.
 
+## Progress
+
+Xiao Huang ([issue #73](https://github.com/Math-for-AI-Safety/MAIS/issues/73), December 2026; with AI assistance via Google Antigravity 2.0), together with three review repairs by Bhagyesh Kumar, establishes parts (a) and (b) in full — proving $b = 1$ with sharp exit time $\mathbb{E}_{(0,\pi/2)}[\tau_H] = \frac{\cos^2\rho}{2\varepsilon}(1 + O(\varepsilon\log^2(1/\varepsilon)))$ and $a = 5/4$ with $t_{\mathrm{rel}}(\varepsilon) = \Theta(\varepsilon^{-5/4})$ and no logarithmic factor — and establishes part (c) from $(\pi/4, \pi/2)$ (hitting $\lbrace x = 0\rbrace$ with $(X_\infty^{(2)} - \pi/2)/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, 3/4)$) and inside each open basin separated by $\cos^2 x_0 = |\cos y_0|$ (with the corrected timing variance). Together, these results show that in this toy model whether noisy dynamics prefers the flatter stratum depends on the noise structure: constant isotropic noise concentrates on the flatter horizontal circles ($\lambda = 1/4$), whereas noise vanishing on $W_0$ freezes on first arrival so the starting point largely decides. What remains open in part (c) is the uniform hitting law across compact sets crossing the separatrix $\cos^2 x_0 = |\cos y_0|$ and near $(\pi/2, \pi/2)$.
+
+- **Progress report:** [*Entropic Selection Between Two Flat Strata on the Torus*](O75/MAIS-O75-progress-1.md)
+
 ## References
 
 - [[BEGK04]](../references/BEGK04.md) A. Bovier, M. Eckhoff, V. Gayrard, M. Klein, *Metastability in reversible diffusion processes I: sharp asymptotics for capacities and exit times*, J. Eur. Math. Soc. 6 (2004), 399–424.
 - [W23] S. Wojtowytsch, *Stochastic gradient descent with noise of machine learning type. Part II: continuous time analysis*, J. Nonlinear Sci. 33 (2023), Paper No. 45. [arXiv:2106.02588](https://arxiv.org/abs/2106.02588)
 - [[W09]](../references/W09.md) S. Watanabe, *Algebraic Geometry and Statistical Learning Theory*, Cambridge Monographs on Applied and Computational Mathematics 25, Cambridge University Press, 2009.
+- [[L26]](../references/L26.md) M. Larsson, *Langevin dynamics along the zero set of real-analytic potentials*, 2026. [arXiv:2608.09840](https://arxiv.org/abs/2608.09840) (predicts $b = 1$ heuristically via a two-axis Bessel limit)
 
 *Related: [MAIS-O73](MAIS-O73.md) (the complementary barrier-crossing regime) · [MAIS-O76](MAIS-O76.md) (what genuine SGD noise selects on a singular zero set) · [MAIS-O7](MAIS-O7.md) (the staircase phenomenon this is the simplest instance of).*
