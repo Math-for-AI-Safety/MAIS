@@ -16,15 +16,7 @@ jobs:
       github.event.sender.type == 'User' &&
       (github.event_name != 'issue_comment' ||
        (github.event.action == 'created' && startsWith(github.event.comment.body, '/mais-')) ||
-       (github.event.issue.state == 'open' &&
-        github.event.comment.user.id == github.event.issue.user.id &&
-        (contains(github.event.comment.body, 'https://') ||
-         contains(github.event.comment.body, 'revis') ||
-         contains(github.event.comment.body, 'proof') ||
-         contains(github.event.comment.body, 'update') ||
-         contains(github.event.comment.body, 'correction') ||
-         contains(github.event.comment.body, 'counterexample') ||
-         contains(github.event.comment.body, 'theorem'))))
+       (github.event.issue.state == 'open' && github.event.comment.user.type == 'User'))
     runs-on: ubuntu-latest
     environment: mais-relay
     timeout-minutes: 3
@@ -47,7 +39,19 @@ jobs:
               case "$role" in admin|maintain) ;; *) exit 0 ;; esac
               comment=$(jq -r '.comment.id' "$GITHUB_EVENT_PATH")
             else
-              jq -e '.comment.user.id == .issue.user.id' "$GITHUB_EVENT_PATH" >/dev/null || exit 0
+              # An independent check may be posted by someone other than the submitter.
+              # Keep the automatic path separate from privileged slash commands.
+              jq -e '
+                .comment.user.type == "User" and .sender.id == .comment.user.id and
+                (.comment.body | test("^\\s*/mais-"; "i") | not) and
+                (.comment.body as $body |
+                  if .comment.user.id == .issue.user.id then
+                    ($body | test("https://|revis|proof|update|correction|counterexample|theorem|formaliz|lean|verif|reproduc|replay"; "i"))
+                  else
+                    ($body | test("proof|counterexample|theorem|lemma|formaliz|formalis|machine.checked|lean\\b|kernel|verif|reproduc|replay|replicat|refut|certificate|independent check"; "i")) and
+                    ($body | length >= 120 or contains("https://"))
+                  end)
+              ' "$GITHUB_EVENT_PATH" >/dev/null || exit 0
             fi
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
