@@ -34,6 +34,7 @@ MAIS grew out of [Lionel Levine](https://lionellevine.github.io/)'s survey paper
 - [Iris Shi](https://garvy.site)
 - [Victor Souza](https://github.com/victorsouza)
 - [Sylvia Zhang](https://github.com/ayumoesylv)
+- [Bhagyesh Kumar](https://invi-bhagyesh.github.io/)
 
 Maintainers review contributions, verify claimed results, and merge pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md) for how to work with them.
 
