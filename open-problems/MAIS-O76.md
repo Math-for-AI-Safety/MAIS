@@ -27,5 +27,6 @@ There is a sharper point beneath the technicalities. The label-noise drift is bu
 - [LWA22] Z. Li, T. Wang, S. Arora, *What happens after SGD reaches zero loss? — a mathematical framework*, International Conference on Learning Representations, 2022. [arXiv:2110.06914](https://arxiv.org/abs/2110.06914)
 - [K91] G. S. Katzenberger, *Solutions of a stochastic differential equation forced onto a manifold by a large drift*, Annals of Probability 19 (1991), 1587–1628.
 - [DML21] A. Damian, T. Ma, J. D. Lee, *Label noise SGD provably prefers flat global minimizers*, Advances in Neural Information Processing Systems, 2021. [arXiv:2106.06530](https://arxiv.org/abs/2106.06530)
+- [[L26]](../references/L26.md) M. Larsson, *Langevin dynamics along the zero set of real-analytic potentials*, 2026. [arXiv:2608.09840](https://arxiv.org/abs/2608.09840) (constructs the stratum-wise limiting Dirichlet forms in the isotropic-noise case)
 
 *Related: [MAIS-O77](MAIS-O77.md) (the learning-coefficient table for the same fiber) · [MAIS-O75](MAIS-O75.md) (degenerate-noise selection in the smallest case) · [MAIS-O7](MAIS-O7.md) (the headline staircase this dynamics should descend).*
