@@ -36,7 +36,7 @@ Together with three short repairs supplied during review by Bhagyesh Kumar, Xiao
 
 To complete part (c) uniformly over arbitrary compact subsets of $\mathbb{T}^2 \setminus W_0$:
 
-- **Transition layer around the separatrix:** Compact sets crossing $\cos^2 x_0 = |\cos y_0|$ include starting points with $\cos^2 x_0 - |\cos y_0| = c\sqrt{\varepsilon}$, where deterministic arrival-time differences match stochastic fluctuations and the vertical-selection probability approaches a nontrivial Gaussian crossover rather than $0$, $1/2$, or $1$.
+- **Transition layer around the separatrix:** Away from the cell center, consider starts with $\cos^2 x_0 - |\cos y_0| = c\sqrt{\varepsilon}$. The difference between the deterministic arrival times is then on the scale of the random fluctuations. We expect the probability of vertical selection to follow a Gaussian crossover as $c$ varies. Proving this law uniformly remains open.
 - **The unstable equilibrium $(\pi/2, \pi/2)$ and its neighborhood:** This point lies in $\mathbb{T}^2 \setminus W_0$ (and on the algebraic separatrix), where both deterministic hitting clocks are infinite and linearized instability rates ($\sigma_X \sim \tfrac14 \log(1/\varepsilon)$ vs. $\sigma_Y \sim \tfrac18 \log(1/\varepsilon)$) favor horizontal selection.
 
 ## Why it matters for AI safety
