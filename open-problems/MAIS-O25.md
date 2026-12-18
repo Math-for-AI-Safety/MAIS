@@ -16,7 +16,7 @@ The hypotheses imported from Problem 4.2 ([MAIS-O24](MAIS-O24.md)) say that on t
 
 ## Progress
 
-Mike Musty’s [submission #77](https://github.com/Math-for-AI-Safety/MAIS/issues/77) gives fixed-class query rates of $\Theta(\log(1/\varepsilon))$ for adaptive queries and $\Theta(1/\varepsilon)$ for nonadaptive queries. The distinction between a fixed class and a uniform guarantee matters: on a five-variable example, the worst-case adaptive budget grows logarithmically in the inverse recovery threshold even at fixed error 0.10. The [progress report](O25/MAIS-O25-progress-1.md) explains the threshold-dependent upper bound, the connection to [Xu’s O2 work](https://github.com/Math-for-AI-Safety/MAIS/issues/69) and why the sharper dependence on $K$ in [O26](MAIS-O26.md) remains open.
+In [#77](https://github.com/Math-for-AI-Safety/MAIS/issues/77), Mike Musty ([@michaelmusty](https://github.com/michaelmusty)) reports fixed-class query rates of $\Theta(\log(1/\varepsilon))$ for adaptive queries and $\Theta(1/\varepsilon)$ for nonadaptive queries. The distinction between a fixed class and a uniform guarantee matters: on a five-variable example, the worst-case adaptive budget grows logarithmically in the inverse recovery threshold even at fixed error 0.10. The [progress report](O25/MAIS-O25-progress-1.md) explains the threshold-dependent upper bound, the connection to Minrui Xu’s [O2 work](https://github.com/Math-for-AI-Safety/MAIS/issues/69) posted by [@nuodeng33](https://github.com/nuodeng33) and why the sharper dependence on $K$ in [O26](MAIS-O26.md) remains open.
 
 ## References
 
