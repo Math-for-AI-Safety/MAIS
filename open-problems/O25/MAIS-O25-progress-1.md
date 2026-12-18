@@ -1,10 +1,14 @@
 # Progress on MAIS-O25: What determines the cost of a behavioral audit?
 
-**December 2026 · [MAIS-O25](../MAIS-O25.md) remains open.** [Submission #77](https://github.com/Math-for-AI-Safety/MAIS/issues/77) · [Manuscript](https://github.com/user-attachments/files/36412587/MAIS-O25.pdf) · [Lean sources](https://github.com/user-attachments/files/36412588/MAIS-O25-Lean-4.33.0.zip)
+## Recovery thresholds and exact policy queries
 
-**Maintainer:** Bhagyesh Kumar · **Automated mathematical review for MAIS:** GPT-6.3 Astra and Claude Fable 5.2 · **Independent Lean replay by MAIS:** pending.
+**By:** [Mike Musty (@michaelmusty)](https://github.com/michaelmusty), with GPT-6.3 Astra · December 2026
+
+[Submission #77](https://github.com/Math-for-AI-Safety/MAIS/issues/77) · [Manuscript (PDF)](https://github.com/user-attachments/files/36412587/MAIS-O25.pdf) · [Lean sources](https://github.com/user-attachments/files/36412588/MAIS-O25-Lean-4.33.0.zip) · [MAIS-O25](../MAIS-O25.md) remains open.
 
 Mike Musty directed the project and credits GPT-6.3 Astra with developing the argument, drafting the note, writing the Lean proofs and running checks. He reports a separate review and kernel replay by Claude Fable 5.2. The formalization builds on Mario Brcic’s AI Safety Formalization Atlas.
+
+**Maintainer:** Bhagyesh Kumar · **Automated mathematical review for MAIS:** GPT-6.3 Astra and Claude Fable 5.2 · **Independent Lean replay by MAIS:** pending.
 
 An auditor can choose an intervention, hide some of the agent’s observations and ask for the exact probability that the agent takes action 1. How many such questions recover its causal graph and probability tables? The submission separates two questions: how much it helps to choose the next experiment after seeing an answer, and whether the same budget works across different classes of models.
 
