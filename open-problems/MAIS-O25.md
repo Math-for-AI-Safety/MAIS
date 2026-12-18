@@ -1,6 +1,6 @@
 # Query complexity of causal model extraction from optimal policies
 
-*Open problem MAIS-O25 · posed in [MAIS-A2](../agendas/A2/) as [Problem 4.3](../agendas/A2/MAIS-A2.tex#L280) · Status: open.*
+*Open problem MAIS-O25 · posed in [MAIS-A2](../agendas/A2/) as [Problem 4.3](../agendas/A2/MAIS-A2.tex#L280) · Status: open; [progress recorded (December 2026)](O25/MAIS-O25-progress-1.md).*
 
 *Tags: interpretability · world-model discovery · eliciting latent knowledge · black-box evaluation · complexity theory · statistics. Difficulty: ★★.*
 
@@ -12,7 +12,11 @@ The framework (a finite causal influence diagram with binary variables and known
 
 **Problem ([MAIS-A2, Problem 4.3](../agendas/A2/MAIS-A2.tex#L280)).** Let $\mathcal{N}\subseteq\mathcal{M}(\mathsf{s},\lambda)$ be a compact semialgebraic class satisfying conclusions (a)–(b) of the agenda's Problem 4.2 with modulus $\omega(\delta)=L\delta$. Assume also a richness condition: for some graph $G$ and $\rho>0$, its table-parameter projection contains a $K(G)$-dimensional box of side $\rho$. Determine, up to constants depending on $(m,K,\lambda,L,\rho)$, the minimal budget $N(\varepsilon)$ such that the minimax risk over $\mathcal{N}$ at budget $N(\varepsilon)$, with $\delta=0$ and the policy-probability oracle, is at most $\varepsilon$. In particular: decide whether $N(\varepsilon)\le \mathrm{poly}(K,1/\lambda,L,1/\rho)\log(1/\varepsilon)$, and whether adaptive queries outperform non-adaptive ones by more than a constant factor.
 
-The hypotheses imported from Problem 4.2 ([MAIS-O24](MAIS-O24.md)) say that on the class $\mathcal{N}$, behavior determines the model, with recovery Lipschitz in the regret — a policy's shortfall in expected utility from the best policy for its task. The upper-bound side looks like bookkeeping (bisect each of the $O(K)$ needed critical weights to precision $\varepsilon\cdot\mathrm{poly}(\lambda)$), but it is not: the reconstruction of Richens and Everitt [[RE24]](../references/RE24.md) solves for table entries recursively outward from $\mathbf{Z}$, and errors compound through quotients whose denominators are the quantities the margins bound. Whether the compounding is polynomial or exponential in the depth of the diagram is the real question, and a negative answer would be just as interesting. For the query formalism and the margin conditions in full, see [MAIS-A2](../agendas/A2/).
+The hypotheses imported from Problem 4.2 ([MAIS-O24](MAIS-O24.md)) say that on the class $\mathcal{N}$, behavior determines the model, with recovery Lipschitz in the regret — a policy's shortfall in expected utility from the best policy for its task. The upper-bound side looks like bookkeeping (bisect each of the $O(K)$ needed critical weights to precision $`\varepsilon\cdot\mathrm{poly}(\lambda)`$), but it is not: the reconstruction of Richens and Everitt [[RE24]](../references/RE24.md) solves for table entries recursively outward from $\mathbf{Z}$, and errors compound through quotients whose denominators are the quantities the margins bound. Whether the compounding is polynomial or exponential in the depth of the diagram is the real question, and a negative answer would be just as interesting. For the query formalism and the margin conditions in full, see [MAIS-A2](../agendas/A2/).
+
+## Progress
+
+In [#77](https://github.com/Math-for-AI-Safety/MAIS/issues/77), Mike Musty ([@michaelmusty](https://github.com/michaelmusty)) reports fixed-class query rates of $\Theta(\log(1/\varepsilon))$ for adaptive queries and $\Theta(1/\varepsilon)$ for nonadaptive queries. The distinction between a fixed class and a uniform guarantee matters: on a five-variable example, the worst-case adaptive budget grows logarithmically in the inverse recovery threshold even at fixed error 0.10. The [progress report](O25/MAIS-O25-progress-1.md) explains the threshold-dependent upper bound, the connection to Minrui Xu’s [O2 work](https://github.com/Math-for-AI-Safety/MAIS/issues/69) posted by [@nuodeng33](https://github.com/nuodeng33) and why the sharper dependence on $K$ in [O26](MAIS-O26.md) remains open.
 
 ## References
 
