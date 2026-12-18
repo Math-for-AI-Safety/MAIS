@@ -71,7 +71,7 @@ Stars indicate estimated difficulty. Problems whose deliverable is a computation
 | <a id="mais-o59"></a>MAIS-O59 | [Two neurons learning mod-5 addition: which frequencies win?](MAIS-O59.md) | interpretability | dynamical systems, probability, harmonic analysis | ★★ |
 | <a id="mais-o60"></a>MAIS-O60 | [Does a single ReLU neuron align to one frequency?](MAIS-O60.md) — **[resolved](O60/MAIS-O60-resolution.md)** (negative, Aug 2026) | interpretability | dynamical systems, probability, harmonic analysis | ★★ |
 | <a id="mais-o61"></a>MAIS-O61 | [Pilot measurement of representation selection in small trained networks](MAIS-O61.md) | interpretability | computational, statistics | ★ *empirical* |
-| <a id="mais-o62"></a>MAIS-O62 | [Minimal network width for exact modular addition](MAIS-O62.md) | interpretability, generalization | complexity theory, algebraic geometry, harmonic analysis | ★★ |
+| <a id="mais-o62"></a>MAIS-O62 | [Minimal network width for exact modular addition](MAIS-O62.md) — [progress](O62/MAIS-O62-progress-1.md) | interpretability, generalization | complexity theory, algebraic geometry, harmonic analysis | ★★ |
 | <a id="mais-o63"></a>MAIS-O63 | [Learning coefficients of modular addition](MAIS-O63.md) | interpretability, generalization | algebraic geometry, statistics | ★★★ |
 | <a id="mais-o64"></a>MAIS-O64 | [Marginal cost of width for modular-addition networks](MAIS-O64.md) | interpretability, generalization | algebraic geometry, statistics | ★★★ |
 | <a id="mais-o65"></a>MAIS-O65 | [Learning coefficients of modular addition under cross-entropy](MAIS-O65.md) | interpretability, generalization | algebraic geometry, statistics | ★★★ |
@@ -84,7 +84,7 @@ Stars indicate estimated difficulty. Problems whose deliverable is a computation
 | <a id="mais-o72"></a>MAIS-O72 | [Finiteness and frontier condition for learning-coefficient strata](MAIS-O72.md) | generalization | algebraic geometry | ★★★ |
 | <a id="mais-o73"></a>MAIS-O73 | [Eyring–Kramers law for singular wells](MAIS-O73.md) | generalization | probability, algebraic geometry | ★★★ |
 | <a id="mais-o74"></a>MAIS-O74 | [Eyring–Kramers prefactor for a singular well and Morse gate](MAIS-O74.md) | generalization | probability, algebraic geometry | ★★ |
-| <a id="mais-o75"></a>MAIS-O75 | [Entropic selection between two flat strata on the torus](MAIS-O75.md) | generalization | probability | ★★ |
+| <a id="mais-o75"></a>MAIS-O75 | [Entropic selection between two flat strata on the torus](MAIS-O75.md) — [progress](O75/MAIS-O75-progress-1.md) | generalization | probability | ★★ |
 | <a id="mais-o76"></a>MAIS-O76 | [SGD limit diffusions on a singular set of minimizers](MAIS-O76.md) | generalization | probability, algebraic geometry | ★★★ |
 | <a id="mais-o77"></a>MAIS-O77 | [Learning coefficients on the matrix factorization fiber and saddles](MAIS-O77.md) | generalization | algebraic geometry | ★★ |
 | <a id="mais-o78"></a>MAIS-O78 | [A time-sample correspondence for the deep linear network](MAIS-O78.md) | generalization | statistics, probability | ★★★ |
