@@ -34,7 +34,7 @@ Stars indicate estimated difficulty. Problems whose deliverable is a computation
 | <a id="mais-o22"></a>MAIS-O22 | [A bounded analogue of Solovay's completeness theorem](MAIS-O22.md) | cooperative AI, agent foundations | logic | ★★★ |
 | <a id="mais-o23"></a>MAIS-O23 | [Do margins imply behavioral identifiability of causal models?](MAIS-O23.md) | interpretability | algebraic geometry, probability | ★★★ |
 | <a id="mais-o24"></a>MAIS-O24 | [Explicit polynomial margins replacing generic causal identifiability](MAIS-O24.md) | interpretability | algebraic geometry, probability, complexity theory | ★★ |
-| <a id="mais-o25"></a>MAIS-O25 | [Query complexity of causal model extraction from optimal policies](MAIS-O25.md) | interpretability | complexity theory, statistics | ★★ |
+| <a id="mais-o25"></a>MAIS-O25 | [Query complexity of causal model extraction from optimal policies](MAIS-O25.md) — [progress](O25/MAIS-O25-progress-1.md) | interpretability | complexity theory, statistics | ★★ |
 | <a id="mais-o26"></a>MAIS-O26 | [Bisection attains optimal query complexity for causal model extraction](MAIS-O26.md) | interpretability | complexity theory, statistics | ★★ |
 | <a id="mais-o27"></a>MAIS-O27 | [How agent regret limits causal model identifiability](MAIS-O27.md) | interpretability | statistics, probability | ★★★ |
 | <a id="mais-o28"></a>MAIS-O28 | [Causal model identifiability under average-case regret](MAIS-O28.md) | interpretability | probability, statistics | ★★ |
