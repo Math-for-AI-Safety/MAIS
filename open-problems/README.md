@@ -8,6 +8,8 @@ Note: Some of these problems sit deliberately on the easier side, to give mathem
 
 Stars indicate estimated difficulty. Problems whose deliverable is a computation rather than a proof are tagged *empirical*.
 
+**Candidate resolutions index (pending maintainer review):** [83 / 92 candidate full-closure bundles with Lean 4.33.0 `--trust=0` proofs](seinari-candidate-resolutions.md) (Seinari's AI-assisted research group, Talya and Sara; 9 problems remain open).
+
 | # | Problem | Safety | Mathematics | ★ |
 |---|---------|--------|-------------|---|
 | <a id="mais-o1"></a>MAIS-O1 | [Quantitative bounded Löb](MAIS-O1.md) | cooperative AI, agent foundations | logic, complexity theory | ★★★ |
