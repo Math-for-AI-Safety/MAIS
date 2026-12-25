@@ -1,6 +1,6 @@
 # Minimal network width for exact modular addition
 
-*Open problem MAIS-O62 · posed in [MAIS-A6](../agendas/A6/) as [Question 4.3](../agendas/A6/MAIS-A6.tex#L283) · Status: open; [progress verified by GPT 5.6 Sol (August 2026)](O62/MAIS-O62-progress-1.md).*
+*Open problem MAIS-O62 · posed in [MAIS-A6](../agendas/A6/) as [Question 4.3](../agendas/A6/MAIS-A6.tex#L283) · Status: open; [progress verified by GPT 5.6 Sol (August 2026)](O62/MAIS-O62-progress-1.md); [exact width at nine (December 2026)](O62/MAIS-O62-progress-2.md).*
 
 *Tags: interpretability · generalization · singular learning theory · grokking · mechanistic interpretability · complexity theory · algebraic geometry · harmonic analysis. Difficulty: ★★.*
 
@@ -16,10 +16,14 @@ This is a constrained tensor-rank problem: the units contribute rank-one terms t
 
 ## Progress
 
-In [issue #2](https://github.com/Math-for-AI-Safety/MAIS/issues/2) (August 2026), Opus and Iris Shi ([@iris-garvy](https://github.com/iris-garvy)) prove the improved lower bound $H_{\min}(p)\ge(3p-1)/2$ for every odd $p$, and give an exact width-4 construction establishing $H_{\min}(3)=4$. At $p=5$ they supply numerical width-8 candidates, which do not prove an upper bound. At $p=7$ the exact Fourier construction gives width 13; extensive unsuccessful searches at width 12 are evidence, not a proof of nonexistence. The determination of $H_{\min}(p)$ for $p\ge5$ remains open.
+In [issue #2](https://github.com/Math-for-AI-Safety/MAIS/issues/2) (August 2026), Opus and Iris Shi ([@iris-garvy](https://github.com/iris-garvy)) prove the improved lower bound $H_{\min}(p)\ge(3p-1)/2$ for every odd $p$, and give an exact width-4 construction establishing $H_{\min}(3)=4$. At $p=5$ they supply numerical width-8 candidates, which do not prove an upper bound. At $p=7$ the exact Fourier construction gives width 13; extensive unsuccessful searches at width 12 are evidence, not a proof of nonexistence. At the time of that report, the minimum for $p\ge5$ remained open.
 
 - **Progress report:** [*A Width Bound for Quadratic Network Modular Addition*](O62/MAIS-O62-progress-1.md)
 - **Computational artifacts:** [verifier, refinement tool, search protocol, and numerical candidates](O62/code/)
+
+In [issue #102](https://github.com/Math-for-AI-Safety/MAIS/issues/102) (December 2026), Sai Arun Gunuganti ([@saiarung27](https://github.com/saiarung27)), with GPT-6.3 Astra and Claude Opus 5.6, proves $H_{\min}(9)=16$. Talya and Sara of Seinari ([@seinari-ai](https://github.com/seinari-ai)) had narrowed the possibilities to 15 and 16 in [issue #94](https://github.com/Math-for-AI-Safety/MAIS/issues/94). The new proof excludes 15. The general question remains open.
+
+- **Progress report:** [*The minimum width of an exact quadratic network for addition modulo nine*](O62/MAIS-O62-progress-2.md)
 
 ## References
 
